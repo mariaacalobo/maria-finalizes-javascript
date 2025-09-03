@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="pt">
+  <head>
+    <title>Homepage Exercício Final JavaScript</title>
+    <meta charset="utf-8"> 
+    <meta name="author" content="Maria Lobo">
+    <meta name="description" content="Teste para portfólio em website">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+     <!-- CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<link rel="stylesheet" href="style.css">
+
+<!-- jQuery library -->
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+
+<!-- Popper JS -->
+<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+
+<!-- Latest compiled JavaScript -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script> 
+
+<!--JAVASCRIPT-->
+  
+    <script>
+
+      //Mensagem de boas-vindas
+    function greetings () {
+      setTimeout(function(){
+        alert("Olá, bem-vindos ao Webbies!");
+
+      }, 5000);
+     
+    }
+
+
+    //AJAX na sidebar
+
+    function carregarNews() {
+    let url = "https://www.wired.com/feed/tag/ai/latest/rss";
+
+    $.ajax({
+        url: "https://api.rss2json.com/v1/api.json?rss_url=" + url,
+        type: "GET",
+        beforeSend: function() {
+            $("#news-list").html("<p>A carregar notícias...</p>");
+        },
+        success: function(data) {
+            let noticiasHtml = "";
+
+            for (let i = 0; i < Math.min(data.items.length, 5); i++) {
+                noticiasHtml += `
+                    <div class="news-item">
+                        <h5>
+                            <a href="${data.items[i].link}" target="_blank" style="color:black";>
+                                ${data.items[i].title}
+                            </a>
+                        </h5>
+                        <p>${data.items[i].description.substring(0, 150)}...</p>
+                    </div><hr>`;
+            }
+
+            $("#news-list").html(noticiasHtml);
+        },
+        error: function() {
+            $("#news-list").html("<p>Ocorreu um erro ao carregar as notícias.</p>");
+        }
+    });
+}
+
+$(document).ready(function() {
+    carregarNews();
+});
+
+
+      
+
+    //XML na secção 2
+
+    function carregarDados() { 
+            let xhttp = new XMLHttpRequest(); 
+
+            xhttp.onreadystatechange = function () {
+                if (this.readyState == 4 && this.status == 200) {
+                    mostrar(this);
+                }
+            };
+
+            xhttp.open("GET", "colaboradores.xml", true);
+            xhttp.send();
+        }
+
+        function mostrar(xml) {
+            let objHttp = xml.responseXML;
+            let frase = "";
+
+            let nomes = objHttp.getElementsByTagName('nome'); 
+            let idades = objHttp.getElementsByTagName('idade');  
+            let cargos = objHttp.getElementsByTagName('cargo');  
+
+            for (let i = 0; i < nomes.length; i++) {
+                frase += "Colaborador: <b>" + nomes[i].childNodes[0].nodeValue + "</b><br/>";
+                frase += "Idade: <b>" + idades[i].childNodes[0].nodeValue + "</b><br/>"; 
+                frase += "Cargo: <b>" + cargos[i].childNodes[0].nodeValue + "</b><br/><br/>";
+            }
+
+            document.getElementById("caixa").innerHTML = frase;
+        }
+     
+
+    </script>
+
+
+  </head>
+  <body onload="greetings();">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta1/dist/js/bootstrap.bundle.min.js" integrity="sha384-ygbV9kiqUc6oa4msXn9868pTtWMgiQaeYH7/t7LECLbyPA2x65Kgf80OJFdroafW" crossorigin="anonymous"></script>
+
+<!--NAVIGATION-->
+
+<nav class="navbar navbar-expand-md sticky-top">
+  <!-- BRAND-->
+  <a class="navbar-brand" href="index.html">Webbies</a>
+
+  <!-- COLLAPSE -->
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+
+  <!-- Navbar links -->
+  <div class="collapse navbar-collapse" id="collapsibleNavbar">
+    <ul class="navbar-nav">
+      <li class="nav-item active">
+        <a class="nav-link active" href="index.html">Home</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="portfolio.html">Portfólio</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="orcamento.html">Orçamento</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="contactos.html">Contactos</a>
+      </li>
+    </ul>
+  </div>
+</nav> 
+
+<!--PRIMEIRA SECÇÃO, VER DEPOIS COMO COLOCAR UMA DIV ABAIXO DE OUTRA-->
+<main>
+<section id="section-1">
+  <div class="container-fluid" id="about-me">
+    <div class="row">
+      <div class="container main-section-1" id="ajax-um">
+
+        <h3>O WEBBIES</h3><br>
+  
+        <img src="imgs/homepage.jpg" id="pinklaptop" alt="imagem com código de programação" style="height: 600px;">
+
+      
+        <p>Bem-vindos ao Webbies, onde o nosso é objetivo é criar soluções adaptadas
+          às suas necessidades empresariais. Aqui desenvolvemos vários tipos de websites,
+        desde plataformas e-Commerce, portfólios e outros.
+        </p>
+
+        <p>
+          Vamos trabalhar juntos?
+          
+        </p>
+         
+
+      </div>
+
+      <div id="sidebar">
+
+        <!--collapse this???-->
+        <h3>Últimas notícias Público</h3>
+        <div id="news-list"></div>
+        
+      </div>
+    </div>
+    
+  </div>
+</section>
+
+<!--SEGUNDA SECÇÃO-->
+
+<section id="section-2">
+  <div class="container-fluid" id="about-workers">
+    <div class="row">
+      <div class="container main-section-2">
+
+        <a href="#" id="link-colabs" onclick="carregarDados()" style="font-size: 20px; color: white; font-weight: bold;">Carregue para ver os dados dos nossos colaboradores!</a>
+
+        <div id="caixa">
+
+      </div>
+
+      </div>
+
+  
+    </div>
+    
+  </div>
+</section>
+
+<!--TERCEIRA SECÇÃO-->
+
+<section id="section-3">
+  <div class="container-fluid" id="about-something">
+    <div class="row">
+      <div class="container main-section-2">
+
+        <h3>Venha trabalhar connosco</h3>
+        <p>Lorem ipsum odor amet, consectetuer adipiscing elit. Diam elementum leo mi phasellus, dui a a tellus. Dapibus ad nulla ultricies integer adipiscing tincidunt rutrum. Ullamcorper augue erat fermentum dolor pellentesque nascetur. 
+          Fermentum consectetur taciti nibh magnis nunc vehicula urna. 
+          Consequat fermentum molestie ad accumsan adipiscing vulputate dis. 
+          Non penatibus maximus natoque dui tempor viverra placerat?</p>
+
+      </div>
+
+  
+    </div>
+    
+  </div>
+</section>
+</main>
+     
+
+<!--FOOTER-->
+
+<footer>
+
+  <p>
+    <a href="https://www.facebook.com" target="_blank">
+      <i class="bi bi-facebook"></i>
+    </a>
+
+    <a href="https://www.instagram.com" target="_blank">
+      <i class="bi bi-whatsapp"></i>
+      </a>
+    
+    <a href="https://www.twitter.com"  target="_blank">
+      <i class="bi bi-twitter-x"></i>
+      </a>
+      
+      <a href="https://www.github.com" target="_blank">
+        <i class="bi bi-github"></i>
+      </a></p>
+  <p>Copyright © Maria Lobo. All rights reserved.</p>
+  
+</footer>
+
+</body>
+ 
+</html>
